@@ -1,5 +1,5 @@
 import React from 'react'
-import { searchMovies } from '@/lib/tmdb'
+import { searchMovies } from '@/lib/rapidapi'
 import MovieCard from '@/components/MovieCard'
 
 type Props = {
