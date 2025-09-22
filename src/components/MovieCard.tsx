@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Movie } from '@/lib/tmdb'
+// import { Movie } from '@/lib/rapidapi'
 
 function posterUrl(path: string | null, size = 'w342') {
     return path ? `https://image.tmdb.org/t/p/${size}${path}` : '/placeholder.png'
 }
 
-export default function MovieCard({ movie }: { movie: Movie }) {
+export default function MovieCard({ movie }: { movie: any }) {
     return (
         <Link href={`/movie/${movie.id}`} className="block group">
             <div className="rounded overflow-hidden shadow-md bg-gray-800 hover:shadow-lg transition">
