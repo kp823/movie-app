@@ -36,7 +36,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-gray-900 text-white min-h-screen flex flex-col">
         <ReactQueryProvider>
-          <Navbar />
+          <NavbarWrapper />
           <main className="flex-1 container mx-auto px-4 py-6">
             {children}
           </main>
@@ -47,4 +47,10 @@ export default function RootLayout({
       </body>
     </html>
   );
+}
+
+
+'use client';
+function NavbarWrapper() {
+  return <Navbar />;
 }
