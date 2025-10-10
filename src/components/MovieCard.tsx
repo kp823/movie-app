@@ -1,10 +1,19 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import Badge from './Badge'
+import Link from "next/link";
+import Image from "next/image";
+import Badge from "./Badge";
 
-export default function MovieCard({ movie }: { readonly movie: any }) {
-  const poster =
-    movie.Poster && movie.Poster !== 'N/A' ? movie.Poster : '/no-image.png'
+type MovieCardProps = {
+  readonly movie: {
+    imdbID: string;
+    Title: string;
+    Year: string;
+    Poster: string;
+    Type?: string;
+  };
+};
+
+export default function MovieCard({ movie }: MovieCardProps) {
+  const poster = movie.Poster !== "N/A" ? movie.Poster : "/no-image.png";
 
   return (
     <Link href={`/movie/${movie.imdbID}`} className="block group">
@@ -15,7 +24,7 @@ export default function MovieCard({ movie }: { readonly movie: any }) {
             alt={movie.Title}
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
-            style={{ objectFit: 'cover' }}
+            style={{ objectFit: "cover" }}
             className="transition-opacity duration-200 group-hover:opacity-90"
           />
         </div>
@@ -25,13 +34,10 @@ export default function MovieCard({ movie }: { readonly movie: any }) {
             {movie.Title}
           </h3>
           <p className="text-xs text-gray-400">{movie.Year}</p>
-          
-          {/* Movie type as Badge */}
-          {movie.Type && (
-            <Badge text={movie.Type} color="yellow" />
-          )}
+
+          {movie.Type && <Badge text={movie.Type} color="yellow" />}
         </div>
       </div>
     </Link>
-  )
+  );
 }

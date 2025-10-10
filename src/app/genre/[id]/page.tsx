@@ -2,20 +2,29 @@ import React from "react";
 import { getMoviesByGenre, getGenres } from "@/lib/rapidapi";
 import MovieCard from "@/components/MovieCard";
 
-type Props = {
-  params: { id: string };
+type Props = { params: { id: string } };
+
+type Genre = { id: string; name: string };
+type Movie = {
+  id: string;
+  imdbID: string;
+  Title: string;
+  Year: string;
+  Poster: string;
+  Type: string;
 };
+
+type MoviesData = { results: Movie[] };
 
 export default async function GenrePage({ params }: Props) {
   const genreId = params.id;
 
-  // Fetch movies + genre list in parallel
   const [moviesData, genres] = await Promise.all([
-    getMoviesByGenre(genreId),
-    getGenres(),
+    getMoviesByGenre(genreId) as Promise<MoviesData>,
+    getGenres() as Promise<Genre[]>,
   ]);
 
-  const genre = genres?.find((g: any) => String(g.id) === String(genreId));
+  const genre = genres?.find((g) => g.id === genreId);
   const movies = moviesData?.results || [];
 
   return (
@@ -26,7 +35,7 @@ export default async function GenrePage({ params }: Props) {
 
       {movies.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
-          {movies.map((m: any) => (
+          {movies.map((m) => (
             <MovieCard key={m.id || m.imdbID} movie={m} />
           ))}
         </div>
