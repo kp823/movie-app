@@ -1,14 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ["yts.mx"], // ✅ allow YTS images
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "yts.mx",
-        pathname: "/assets/images/movies/**",
-      },
-    ],
+    domains: ["m.media-amazon.com"], // ✅ Allow OMDb/IMDb poster images
   },
 };
 

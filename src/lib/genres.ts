@@ -1,0 +1,30 @@
+// src/lib/genres.ts
+
+export const GENRES = [
+    { id: "action", name: "Action" },
+    { id: "adventure", name: "Adventure" },
+    { id: "animation", name: "Animation" },
+    { id: "biography", name: "Biography" },
+    { id: "comedy", name: "Comedy" },
+    { id: "crime", name: "Crime" },
+    { id: "documentary", name: "Documentary" },
+    { id: "drama", name: "Drama" },
+    { id: "family", name: "Family" },
+    { id: "fantasy", name: "Fantasy" },
+    { id: "film-noir", name: "Film-Noir" },
+    { id: "history", name: "History" },
+    { id: "horror", name: "Horror" },
+    { id: "music", name: "Music" },
+    { id: "musical", name: "Musical" },
+    { id: "mystery", name: "Mystery" },
+    { id: "romance", name: "Romance" },
+    { id: "sci-fi", name: "Sci-Fi" },
+    { id: "sport", name: "Sport" },
+    { id: "thriller", name: "Thriller" },
+    { id: "war", name: "War" },
+    { id: "western", name: "Western" },
+    { id: "short", name: "Short" },
+    { id: "adult", name: "Adult" },
+    { id: "reality-tv", name: "Reality-TV" },
+  ];
+  
