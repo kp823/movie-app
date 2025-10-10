@@ -1,5 +1,5 @@
 import "./globals.css";
-import React from "react";
+import React, { Suspense } from "react";
 import { ReactQueryProvider } from "@/lib/query-client";
 import NavbarWrapper from "@/components/NavbarWrapper";
 
@@ -36,7 +36,9 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-gray-900 text-white min-h-screen flex flex-col">
         <ReactQueryProvider>
-          <NavbarWrapper />
+          <Suspense fallback={null}>
+            <NavbarWrapper />
+          </Suspense>
           <main className="flex-1 container mx-auto px-4 py-6">
             {children}
           </main>
