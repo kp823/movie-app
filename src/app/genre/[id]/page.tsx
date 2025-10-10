@@ -1,3 +1,5 @@
+'use client'
+
 import React from "react";
 import { getMoviesByGenre, getGenres } from "@/lib/rapidapi";
 import MovieCard from "@/components/MovieCard";
