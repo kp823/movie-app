@@ -1,7 +1,7 @@
 import "./globals.css";
 import React from "react";
 import { ReactQueryProvider } from "@/lib/query-client";
-import Navbar from "@/components/Navbar";
+import NavbarWrapper from "@/components/NavbarWrapper";
 
 export const metadata = {
   title: "🎬 Movie Explorer",
@@ -47,10 +47,4 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
-
-
-'use client';
-function NavbarWrapper() {
-  return <Navbar />;
 }
